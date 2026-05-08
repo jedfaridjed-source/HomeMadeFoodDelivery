@@ -1,0 +1,225 @@
+<section class="contact-section" id="contact">
+    <div class="container">
+  
+      <div class="container">
+        <div class="col-lg-12">
+          <div class="section_title mb-80">
+            <span>Livreur :</span>
+            <h3>{{livreur.name}}</h3>
+          </div>
+  
+        </div>
+  
+        <form class="form-contact contact_form"  #livreurForm="ngForm" (ngSubmit)="livreurFunc()" id="contactForm">
+  
+        <div class="row">
+          <div class="col-12">
+            <h2 class="contact-title"></h2>
+          </div>
+          <div class="col-lg-6">
+            <!-- <form class="form-contact contact_form" #livreurForm="ngForm" (ngSubmit)="livreurFunc()" id="contactForm"> -->
+  
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <input class="form-control" name="name" id="name" [(ngModel)]="livreur.name" type="text"
+                      placeholder="Esmek" required>
+                    <div
+                      *ngIf="livreurForm.controls['name'] && livreurForm.controls['name'].invalid && (livreurForm.controls['name'].dirty || livreurForm.controls['name'].touched)">
+                      <small class="text-danger">Le prenom du livreur est requis.</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <input class="form-control" name="lastName" id="lastName" [(ngModel)]="livreur.lastName" type="text"
+                      placeholder="la9ab" required>
+                    <div
+                      *ngIf="livreurForm.controls['lastName'] && livreurForm.controls['lastName'].invalid && (livreurForm.controls['lastName'].dirty || livreurForm.controls['lastName'].touched)">
+                      <small class="text-danger">Le nom du livreur est requis.</small>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <input class="form-control" name="age" id="age" [(ngModel)]="livreur.age" type="number"
+                      placeholder="3omrek" required>
+                    <div
+                      *ngIf="livreurForm.controls['age'] && livreurForm.controls['age'].invalid && (livreurForm.controls['age'].dirty || livreurForm.controls['age'].touched)">
+                      <small class="text-danger">L'age du livreur est requis.</small>
+                    </div>
+                  </div>
+                </div>
+  
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <input class="form-control" name="tel" id="tel" [(ngModel)]="livreur.tel" type="number"
+                      placeholder="Votre téléphone" required>
+                    <div
+                      *ngIf="livreurForm.controls['tel'] && livreurForm.controls['tel'].invalid && (livreurForm.controls['tel'].dirty || livreurForm.controls['tel'].touched)">
+                      <small class="text-danger">Le numéro de téléphone est requis.</small>
+                    </div>
+                  </div>
+                </div>
+  
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <input class="form-control" name="email" id="email" [(ngModel)]="livreur.email" type="email"
+                      placeholder="Email" required>
+                    <div
+                      *ngIf="livreurForm.controls['email'] && livreurForm.controls['email'].invalid && (livreurForm.controls['email'].dirty || livreurForm.controls['email'].touched)">
+                      <small class="text-danger">Veuillez entrer une adresse e-mail valide.</small>
+                    </div>
+                  </div>
+                </div>
+  
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <input class="form-control" name="pwd" id="password" autocomplete="current-password" [(ngModel)]="livreur.pwd" type="password"
+                      placeholder="Mot de passe" required>
+                    <div
+                      *ngIf="livreurForm.controls['pwd'] && livreurForm.controls['pwd'].invalid && (livreurForm.controls['pwd'].dirty || livreurForm.controls['pwd'].touched)">
+                      <small class="text-danger">Le mot de passe est requis.</small>
+                    </div>
+                  </div>
+                </div> 
+                <div class="col-sm-6">
+                    <div class="form-group">
+                <mat-form-field class="col-12 custom-form-field" backgroundColor="accent" color="warn" >
+                    <mat-label>Moyen de transport</mat-label>
+                    <mat-select name="vehicule"  [(ngModel)]="livreur.vehicule">
+                      <!-- <mat-option value="velo" selected>Velo</mat-option> -->
+                      <mat-option value="moto">Moto</mat-option>
+                      <mat-option value="voiture">Voiture</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                  <div
+                  *ngIf="livreurForm.controls['vehicule'] && livreurForm.controls['vehicule'].invalid && (livreurForm.controls['vehicule'].dirty || livreurForm.controls['vehicule'].touched)">
+                  <small class="text-danger">Le moyen de transport est requis.</small>
+                </div>
+                    </div>
+                </div>
+
+
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <!-- modal des condition ici  -->
+                    <mat-checkbox  class="example-margin" name="conditionChecked" [(ngModel)]="livreur.conditionChecked"></mat-checkbox> <i data-toggle="modal" data-target="#conditionsModal" class="mat-checkbox" type="button">Condition d'utiliation</i>
+                    
+                  </div>
+                </div>
+  
+  
+              </div>
+  
+           
+  
+  
+  
+          </div>
+  
+          <div class="col-lg-5 offset-lg-1">
+           
+            <mat-label>Photo CIN recto/verso</mat-label>
+            <p>Merci de prendre votre carte d'idenditité en photo recto verso et d'upload les 2 photos </p>
+            <mat-form-field class="media contact-info col-lg-12">
+                <div>
+                    <mat-toolbar>
+                        <input matInput [value]="selectedFileNames.length ? selectedFileNames : 'Select Images'" />
+            
+                    </mat-toolbar>
+            
+                    <input type="file" id="fileInput" name="fileInput" accept="image/*" multiple (change)="selectFiles($event)" />
+                </div>
+            </mat-form-field>
+            <div>
+                <img *ngFor='let preview of previews' [src]="preview" class="preview" style="max-width: 100px; max-height: 100px;">
+            </div>
+            <mat-card class="media-body">
+                <mat-card-header>
+                    <mat-card-title>Listes des images</mat-card-title>
+                </mat-card-header>
+                <mat-card-content>
+                    <!-- <mat-list role="list" >
+                        <mat-list-item role="listitem" *ngFor="let image of imageInfos | async" class="list-item">
+                            <input  type="file" id="fileInput" name="fileInput" accept="image/*" #filePiker
+                                (change)='onImageSelected($event)' />
+                            <img src="{{ image.url }}" alt="{{ image.name }}" height="50px"  />
+                        </mat-list-item>
+                    </mat-list> -->
+                </mat-card-content>
+            </mat-card>
+
+
+
+            <div class="media contact-info">
+              <span class="contact-info__icon"><i class="ti-home"></i></span>
+              <div class="media-body">
+                <h3>Votre adresse actuel</h3>
+                <p>Changer le marker et appuiez sur le bouton</p>
+  
+                <div *ngIf="adresse">
+                  {{adresse.county}}
+                {{adresse.display_name}}
+                {{adresse.state}}
+                </div>
+  
+                <div #myMap style="margin-top: 20px;">
+  
+                  <app-map></app-map>
+      
+                </div>
+  
+                <div class="form-group mt-3">
+                  <button type="button" (click)="changePos()" class="button button-contactForm boxed-btn">changer de position</button>
+  
+                </div>
+              </div>
+            </div>
+          </div>
+        
+        </div>
+        <div class="form-group mt-3">
+          <button type="submit" [disabled]="livreurForm.invalid || livreur.conditionChecked===false"
+            class="button button-contactForm boxed-btn">Envoyer</button>
+        </div>
+        </form>
+  
+      </div>
+  
+    </div>
+  
+  
+  
+    <div class="modal fade" id="conditionsModal" tabindex="-1" role="dialog" aria-labelledby="conditionsModalTitle" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLongTitle" style="text-transform: capitalize;"><span style="color:#F0542C;">Condition d'utilisation</span> </h5>
+  
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+  
+  <p>
+    Nous sommes ravis de vous informer que votre demande d'intérêt pour Chfamma Ftour a été bien reçue.
+  
+  Afin de discuter plus en détail de notre offre et de vous présenter les avantages d'un partenariat avec Chfamma Ftour, un de nos commerciaux dédiés vous contactera dans les 24 heures. 
+
+  Nous sommes impatients de collaborer avec vous. N'hésitez pas à nous contacter si vous avez des questions en attendant notre appel.
+  </p>      
+            
+  
+  
+          <div class="modal-footer">
+            <button type="button" class="btn book_btn order d-xl-block" data-dismiss="modal">Close</button>
+            <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+          </div>
+        </div>
+      </div>
+    </div> 
+  
+  
+  </section>

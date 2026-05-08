@@ -1,0 +1,33 @@
+#koujinaAdress{
+    color: black;
+
+}
+
+#koujinaAdress :hover{
+    color: #F0542C;
+
+}
+
+.sending {
+   color: green;
+  }
+
+.received{
+    color: #F0542C;
+}
+.traitement{
+    color: aqua;
+}
+
+.pickedDelivery{
+    color: yellow;
+}
+.pickedClient{
+    color: green;
+}
+
+
+
+.annuler{
+    color: grey ;
+}

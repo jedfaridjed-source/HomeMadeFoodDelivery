@@ -1,0 +1,62 @@
+.btnCommanderSlider{
+    color: #fff;
+}
+.btnCommanderSlider :hover{
+    background-color: #FF7417;
+}
+.item {
+    background: #4CAF50;
+    padding: 30px 0px;
+    margin: 10px;
+    color: #fff;
+    text-align: center;
+  }
+  
+
+.text{
+    font-size: 20px;
+    font-family: "Paytone One", sans-serif;
+    font-weight: 400;
+    color: #fff;
+}
+
+.text h3 {
+    font-size: 100px;
+    text-transform: uppercase;
+    font-weight: 400;
+    line-height: 100px;
+    margin-bottom: 27px;
+    color: #fff;
+    font-family: "Paytone One", sans-serif;
+  }
+
+  @media (max-width: 776px) {
+    /* line 146, ../../Arafath/CL/December/229. Restaurant (Burger)/HTML/scss/_slider.scss */
+    .text h3{
+        
+        font-size: 20px;
+        text-transform: uppercase;
+        font-weight: 100;
+        line-height: 20px;
+        margin-bottom: 20px;
+        color: #fff;
+        font-family: "Paytone One", sans-serif;
+    }
+  }
+  .text h4 {
+    font-size: 80px;
+    font-family: "Pacifico", cursive;
+    color: #FF7417;
+    position: relative;
+    margin-top: -50px;
+  }
+  
+  @media (max-width: 767px) {
+    /* line 96, ../../Arafath/CL/December/229. Restaurant (Burger)/HTML/scss/_slider.scss */
+    .text h4 {
+      font-size: 20px;
+      position: relative;
+      margin-top: -50px;
+    }
+  }
+  

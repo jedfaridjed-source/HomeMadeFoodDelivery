@@ -1,0 +1,9 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /chfamma-ftour/#/
+  RewriteRule ^chfamma-ftour/index.html- [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /chfamma-ftour/index.html [L]
+</IfModule>
+

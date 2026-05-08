@@ -1,0 +1,13 @@
+.dropdown:hover {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+  .show>.btn-secondary.dropdown-toggle:focus {
+    box-shadow: none;
+}
+
+.dropdown-menu{
+    margin-right: 60px;
+   
+}

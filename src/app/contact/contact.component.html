@@ -1,0 +1,95 @@
+
+
+
+
+
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section_title text-center mb-80">
+                    <span>3andek Event Ennawrouk</span>
+                    <h3>kontactina</h3>
+                </div>
+            </div>
+        </div>
+
+      
+
+
+        <div class="row" >
+            <div class="col-12">
+                <h2 class="contact-title"></h2>
+            </div>
+            <div class="col-lg-8">
+                <form class="form-contact contact_form"  name="contactForm" #contactForm="ngForm" (ngSubmit)="contactFunc()" id="contactForm" >
+                    <div class="row">
+                        <mat-form-field class="col-12 custom-form-field" backgroundColor="accent" color="warn" >
+                            <mat-label>Evennement, Renseignement et Réclamez</mat-label>
+                            <mat-select name="raison"  [(ngModel)]="contact.raison" [disabled]="disableSelect">
+                              <mat-option value="event" selected>Event</mat-option>
+                              <mat-option value="renseignement">Renseignement</mat-option>
+                              <mat-option value="reclamation">Réclamation</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+                          
+                          <div class="col-12" *ngIf="contact.raison ==='event'">
+                            <div class="form-group col-ms-6">
+                                <input class="form-control valid" name="npax" [(ngModel)]="contact.npax" id="npax" type="number" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Nombre de personne'" placeholder="Nombre de personne" required>
+                            </div> 
+                            <div class="form-group col-ms-6">
+                                <input class="form-control valid" name="budget" [(ngModel)]="contact.budget" id="budget" type="number" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Budget/personne'" placeholder="Budget/personne" required>
+                            </div>
+                            <div class="form-group col-ms-6">
+                                <input class="form-control valid" name="date" [(ngModel)]="contact.date" id="date" type="date" onfocus="this.placeholder = ''" onblur="this.placeholder = 'date de levennement'" placeholder="date de levennement" required>
+                            </div>
+                        </div>
+                        <div class="col-12" *ngIf="contact.raison !='event'">
+                            <div class="form-group">
+                                <textarea class="form-control w-100" name="message" [(ngModel)]="contact.message" id="message" cols="30" rows="9" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter Message'" placeholder=" Enter Message" required></textarea>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <input class="form-control valid" name="name" id="name" [(ngModel)]="contact.name" type="text" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter your name'" placeholder="Enter your name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <input class="form-control valid" name="email" id="email"  [(ngModel)]="contact.email" type="email" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter email address'" placeholder="Email" required>
+                            </div>
+                        </div>
+                       
+                    </div>
+                    <div class="form-group mt-3">
+                        <button type="submit" [disabled]="contactForm.invalid" class="button button-contactForm boxed-btn">Ab3ath</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-3 offset-lg-1">
+                <div class="media contact-info">
+                    <span class="contact-info__icon"><i class="ti-home"></i></span>
+                    <div class="media-body">
+                        <h3>Sidi Bou Said </h3>
+                        <p>tunis, 2026</p>
+                    </div>
+                </div>
+                <div class="media contact-info">
+                    <span class="contact-info__icon"><i class="ti-tablet"></i></span>
+                    <div class="media-body">
+                        <h3>+216 24 674 830</h3>
+                        <p>7/7 de 10h à 18h</p>
+                    </div>
+                </div>
+                <div class="media contact-info">
+                    <span class="contact-info__icon"><i class="ti-email"></i></span>
+                    <div class="media-body">
+                        <h3>chfammaftour@gmail.com</h3>
+                        <p>Ab3athelna wa9t elli t7eb</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

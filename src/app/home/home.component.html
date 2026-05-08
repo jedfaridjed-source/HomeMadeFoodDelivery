@@ -1,0 +1,136 @@
+<div class="container" style="margin-top: 20px;">
+  <app-hero-slider></app-hero-slider>
+</div>
+
+
+<div style="margin-top: 50px;">
+  <app-menu></app-menu>
+</div>
+
+  <section class="container">
+
+
+
+      <div class="col-lg-12 text-center">
+        <div class="section_title mb-80">
+          <span>Koujinetna</span>
+          <h3>Nos Cuisines</h3>
+
+        </div>
+
+      </div>
+    
+      <div>
+
+        <div class="container">
+          <div class="best_burgers_area">
+
+
+            <div class="col-xl-6 col-md-6 col-lg-6" *ngFor="let koujina of acceptedKoujinas; let i = index">
+              <div class="single_delicious d-flex align-items-center">
+                <div class="thumb">
+                  <img src="{{koujina.img[0]}}" alt="" style="width: 300px;height: 300px;">
+                </div>
+
+                <div class="info" >
+
+                  <h3 style="text-transform: capitalize ;"> {{koujina.name}}</h3>
+
+                  <h6><span>{{ koujina.description }}</span></h6>
+                  <div class="heart-icon" (click)="handleHeartClick(i)">
+
+                    <span class="heart"> {{koujina.orderNumber}} <img src="assets/img/courier.png" style="max-width: 30px;max-height: 30px;color: brown;" alt=""> </span>
+                    <span> {{koujina.likesCount}} ❤️</span>
+                  </div>
+
+                  <div class="book_btn order  d-xl-block" style="margin-top: 20px;">
+                    <a (click)="goToPlatsKitchen(koujina._id)">Chouf el mekla</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- <div *ngIf="acceptedKoujinas.length >=3">
+            <div class="container" style="margin-top: -85px;">
+              <div class="best_burgers_area" >
+                <owl-carousel-o [options]="customOptions">
+                  <ng-container class="container" >
+                    <ng-template carouselSlide *ngFor="let koujina of acceptedKoujinas; let i = index">
+                      <div class="carousel" >
+                        <div class="single_delicious align-items-center text-center" id="burger_area">
+                          <div class="thumb ">
+                            <img src="{{ koujina.img[0] }}" alt="" style="width: 150px; height: 150px;">
+                          </div>
+                          <div class="info">
+                            <h3 style="text-transform: capitalize;">{{ koujina.name }}</h3>
+                            <h6><span>{{ koujina.description }}</span></h6>
+                            <div class="heart-icon" (click)="handleHeartClick(i)">
+                          
+                              <span class="heart">{{ koujina.liked ? '❤️ + ' : ' - 🤍' }}  </span> 
+                              <span> {{koujina.likeCount}} ❤️</span>
+                            </div>
+                            <div class="book_btn order d-xl-block" style="margin-top: 20px;">
+                              <a (click)="goToPlatsKitchen(koujina._id)">Chouf El mekla</a>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </ng-template>
+                  </ng-container>
+                </owl-carousel-o>
+              </div>
+            </div>
+           </div> -->
+     
+        <!-- <div class="container">
+          <owl-carousel-o [options]="OwlOptions">
+           
+              <ng-template carouselSlide *ngFor="let koujina of acceptedKoujinas; let i = index">
+                <mat-card class="example-card">
+                  <mat-card-header>
+                    <div mat-card-avatar class="example-header-image"></div>
+                    <mat-card-title style="text-transform: uppercase;">{{ koujina.name }}</mat-card-title>
+                    <mat-card-subtitle></mat-card-subtitle>
+                  </mat-card-header>
+                  <img mat-card-image class="circular-image" src="{{ koujina.img[0] }}" alt="Koujina">
+                  <mat-card-content>
+                    <p>
+                      {{ koujina.description }}
+                    </p>
+                  </mat-card-content>
+                  <mat-card-actions class="card-actions">
+
+
+                    <button mat-button (click)="handleHeartClick(i)">LIKE</button>
+                    <button mat-button (click)="share(koujina._id)">SHARE</button>
+                    <button mat-button class="menu-button" (click)="goToPlatsKitchen(koujina._id)">Menu</button>
+                  </mat-card-actions>
+                </mat-card>
+
+              </ng-template>
+         
+          </owl-carousel-o>
+        </div> -->
+     
+
+
+
+
+  </section>
+
+
+
+
+  <div id="about" style="margin-top: -150px;">
+
+    <app-about></app-about>
+  </div>
+
+  <div style="margin-top: -200px;">
+    <app-contact></app-contact>
+  </div>

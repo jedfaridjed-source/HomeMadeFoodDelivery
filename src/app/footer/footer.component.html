@@ -1,0 +1,59 @@
+<footer class="footer">
+    <div class="footer_top">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12 col-md-12 col-lg-12 text-center">
+                        <div class="footer_widget">
+                                <h3 class="footer_title">
+                                        Yjik Ejjdid 
+                                </h3>
+                                <form action="#"  name="abonneForm" #abonneForm="ngForm" (ngSubmit)="abonnFunc()" class="newsletter_form">
+                                    <input class="form-control valid" name="email" id="email"  [(ngModel)]="abonne.email" type="email" onfocus="this.placeholder = ''" onblur="this.placeholder = 'Enter email address'" placeholder="Email" required>
+
+                                    <button type="submit">Sajjel</button>
+                                </form>
+                                <p type="submit" class="newsletter_text">Sajjel m3ana yjiwek les promo mta3 koll youm</p>
+                            </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-4">
+                    <div class="socail_links text-center">
+                            <ul>
+                                <li>
+                                    <a href="https://www.instagram.com/chfammaftour/">
+                                        <i class="ti-instagram"></i>
+                                    </a>
+                                </li>
+                            
+                                <li>
+                                    <a href="https://www.facebook.com/chfammaftour">
+                                        <i class="ti-facebook"></i>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="mailto:chfammaftour@gmail.com">
+                                        <i class="fa fa-google-plus"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="copy-right_text">
+        <div class="container">
+            <div class="footer_border"></div>
+            <div class="row">
+                <div class="col-xl-12">
+                    <p class="copy_right text-center">
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved | This template is made with <i class="fa fa-heart-o" aria-hidden="true"></i> by <a href="#" target="_blank">NWA</a>
+<!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

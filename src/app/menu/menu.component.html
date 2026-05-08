@@ -1,0 +1,116 @@
+<div class="best_burgers_area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section_title text-center mb-80">
+                    <span>El Menu</span>
+                    <h3>Mela7 w 7low</h3>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <mat-tab-group id="menu" animationDuration="0ms" backgroundColor="warn" color="#FF7417">
+
+            <mat-tab id="ftour">
+                <ng-template id="ftour" mat-tab-label style="color: aqua;"> L'Eftour </ng-template>
+                <div class="row" style="margin-top: 30px;">
+                    <div class="col-xl-6 col-md-6 col-lg-6" *ngFor="let plat of ftour ; let i = index">
+                        <div class="single_delicious d-flex align-items-center">
+                            <div class="thumb">
+                                <img src="{{plat.img[0].img}}" alt="" style="width: 150px;height: 150px;">
+                                
+                            </div>
+                            <div class="info">
+                                <h3><span style="text-transform: uppercase;">{{plat.koujinaName}}</span> </h3>
+                                <h3>{{plat.name}}<span>{{plat.prixFinal}} Dt </span> </h3>
+                                <h5> Quantité : {{plat.maxQt}} </h5>
+                                <p> {{plat.description}}</p>
+
+                                <div class="book_btn order d-xl-block" style="margin-top: 20px;">
+                                    <a (click)="order(plat)">Kmandi</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+
+            </mat-tab>
+            <mat-tab id="surCommande" label="Sur Commande">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="section_title text-center mb-80">
+                                <span>24h A L'avance</span>
+                                <h3>Kmandi</h3>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 30px;">
+                    <div class="col-xl-6 col-md-6 col-lg-6" *ngFor="let plat of surCommande ;let i = index">
+                        <div class="single_delicious d-flex align-items-center">
+                            <div class="thumb">
+                                <img src="{{plat.img[0].img}}" alt="" style="width: 150px;height: 150px;">
+                            </div>
+                            <div class="info">
+                                <h3><span style="text-transform: uppercase;">{{plat.koujinaName}}</span> </h3>
+                                <p> {{plat.koujinaAddress.state}}.</p>
+                                <h3>{{plat.name}} <span> {{plat.prixFinal}} Dt</span></h3>
+                                <p> {{plat.description}}.</p>
+
+                                <div class="book_btn order d-xl-block" style="margin-top: 20px;">
+                                    <a (click)="order(plat)">Kmandi</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </mat-tab>
+            <mat-tab id="kamia" label="El Kamia">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="section_title text-center mb-80">
+                                <span>24h A L'avance</span>
+                                <h3>Commandez</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" style="margin-top: 30px;">
+                    <div class="col-xl-6 col-md-6 col-lg-6" *ngFor="let plat of kamia ; let i = index">
+                        <div class="single_delicious d-flex align-items-center">
+                            <div class="thumb">
+                                <img src="{{plat.img[0].img}}" alt="" style="width: 150px;height: 150px;">
+                            </div>
+                            <div class="info">
+                                <h3><span style="text-transform: uppercase;">{{plat.koujinaName}}</span> </h3>
+                                <h3> {{plat.name}} <span> {{plat.prixFinal}} Dt</span></h3>
+                                <p> {{plat.description}} </p>
+
+                                <div class="book_btn order  d-xl-block" style="margin-top: 20px;">
+                                    <a (click)="order(plat)">Kmandi</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </mat-tab>
+
+        </mat-tab-group>
+
+    </div>
+</div>

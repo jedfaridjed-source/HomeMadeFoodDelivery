@@ -1,0 +1,118 @@
+
+
+
+
+
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section_title text-center mb-80">
+                    <span>Commande</span>
+                    <h3>Finalisez la commande</h3>
+                </div>
+            </div>
+        </div>
+
+      
+
+
+        <div class="row" >
+            <div class="col-12">
+                <h2 class="contact-title"></h2>
+            </div>
+            <div class="col-lg-8 best_burgers_area">
+                <div class="container">
+                    
+                <div class="col-xl-6 col-md-6 col-lg-6" >
+                    <div class="single_delicious d-flex align-items-center">
+                        <div class="thumb">
+                            <img src="{{plat.img[0].img}}" alt="" style="width: 300px;height: 300px;">
+                        </div>
+                       
+                        <div class="info">
+                          
+                            <h3> {{plat.name1er}}</h3>
+                            <h3> {{plat.name2eme}}</h3>
+                            <p> {{plat.description}} </p>
+                            
+                            <!-- <div class="book_btn order d-none d-xl-block" style="margin-top: 20px;">
+                                <a >Commandez</a>
+                            </div> -->
+                        </div>
+                    </div>
+                </div> 
+            </div> 
+            </div>
+             <div class="col-lg-3 offset-lg-1">
+                
+                 <div class="media contact-info">
+                
+                    <div class="media-body">
+                        
+                        <form class="form-contact contact_form" name="orderForm" #orderForm="ngForm" (ngSubmit)="orderFunc()" id="contactForm">
+                            <mat-form-field class="col-12 custom-form-field row" backgroundColor="accent" color="warn">
+                                <mat-label>Pick up / Livraison </mat-label>
+                                <mat-select name="mode" [(ngModel)]="order.mode" required>
+                                  <mat-option value="pickUp">PickUp</mat-option>
+                                  <mat-option value="delivery">Livraison</mat-option>
+                               
+                                </mat-select>
+                                <!-- <mat-error *ngIf="orderForm.get('cathegorie')?.hasError('required')">
+                                  Cathegorie <strong>Obligatoire</strong>
+                                </mat-error> -->
+                              </mat-form-field>
+                            <div class="row" *ngIf="order.mode ==='pickUp' " >
+                        
+                          
+                              <div class="col-lg-12">
+                                <div class="form-group" *ngIf="plat.cathegorie === 'deal' || plat.cathegorie === 'ftour' ">
+                                    <input name="quantite" [(ngModel)]="order.quantite" class="form-control valid"  type="number" pattern="^-[0-9]{1,7}" (input)="calculateTotal()" placeholder="Quantité : 1">
+                                
+                                </div>
+                              </div> 
+                              <div class="col-lg-12">
+                                <div class="form-group" >
+                                    <input class="form-control valid" name="tel" [(ngModel)]="order.tel"  type="number" placeholder="Tel">
+                                    
+                                </div>
+                              </div> 
+                              <div class="col-lg-12" *ngIf="plat.cathegorie ==='ftour' || plat.cathegorie==='deal'">
+                                <div class="form-group" >
+                                    <h4>Total : <span>{{ result !== null ? result : 'N/A' }}</span> </h4>
+                                    
+                                </div>
+                              </div>
+                               <!-- <div class="col-lg-12" *ngIf="plat.cathegorie ==='surCommande' || plat.cathegorie==='kamia'">
+                                <div class="form-group" *ngIf="!result">
+                                    <h4>Total : <span>{{plat.prixAuKg}}</span> </h4>
+                                    
+                                </div>
+                                <div class="form-group" *ngIf="result">
+                                    <h4>Total: {{ result !== null ? result : 'N/A' }}</h4>
+                                    
+                                </div>
+                              </div> -->
+                            </div>
+
+                            
+                          
+                            <div class="form-group mt-3">
+                              <button type="submit" class="button button-contactForm boxed-btn" >Send</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+             <div class="media contact-info">
+                    <span class="contact-info__icon"><i class="ti-email"></i></span>
+                    <div class="media-body">
+                        <h3>chfammaftour@gmail.com</h3>
+                        <p>Ab3athelna wa9t elli t7eb</p>
+                    </div>
+                </div> 
+            </div>
+        </div>
+    </div>
+</section>

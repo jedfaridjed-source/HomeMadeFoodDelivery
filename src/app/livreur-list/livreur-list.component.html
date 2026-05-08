@@ -1,0 +1,49 @@
+<!-- livreur-list.component.html -->
+
+
+
+    <div *ngIf="filteredLivreurList.length === 0">
+        <span>
+            <h2 class="text-warning">No livreur found.</h2>
+        </span>
+    </div>
+    <div class="container">
+        <div>
+            <button  class="btn btn-success" (click)="filterLivreur('online')">Online</button>
+            <button class="btn btn-primary"  (click)="filterLivreur('offline')">Offline</button>
+            <button class="btn btn-danger" (click)="filterLivreur('inDelivery')">In Delivery</button>
+        </div>
+        <table class="table table-responsive">
+            <thead>
+                <tr class=" text-center">
+                    <th>No</th>
+                    
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Tel</th>
+                
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td colspan="4">
+                        <!-- <button class="btn btn-primary" (click)="filterLivreur('all')">All</button> -->
+                   
+                    </td>
+
+                  
+                </tr>
+               
+                <tr *ngFor="let livreur of filteredLivreurList ; let i = index">
+                    <td>{{ i + 1 }}</td>
+                    <td>{{livreur.name}}</td>
+                    <td>{{livreur.status}}</td>
+                    <td>{{livreur.tel}}</td>
+
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+

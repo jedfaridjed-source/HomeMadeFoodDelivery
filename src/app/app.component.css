@@ -1,0 +1,13 @@
+
+
+.icons {
+    display:flex;
+    margin-right: 20px; 
+    justify-content: center;
+}
+
+.icon {
+    font-size: 30px; 
+    vertical-align: middle;
+    
+}

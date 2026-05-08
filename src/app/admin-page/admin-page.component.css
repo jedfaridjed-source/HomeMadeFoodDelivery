@@ -1,0 +1,16 @@
+.modal-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+
+  .product-info {
+    margin-bottom: 10px; /* Adjust the spacing between each piece of information */
+  }
+  
+  .product-divider {
+    border-bottom: 1px solid #ccc; /* Add a border between each product */
+    margin-bottom: 20px; /* Adjust the spacing between products */
+  }
+  

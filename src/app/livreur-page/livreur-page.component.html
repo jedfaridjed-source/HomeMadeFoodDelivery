@@ -1,0 +1,340 @@
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section_title text-center mb-80">
+                    <span> tel : {{livreur.tel}}</span>
+                    <h3> nom : {{livreur.name}}</h3>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <!-- <p><span>Adresse : </span> {{livreur.address.display_name }}</p> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <mat-tab-group>
+
+            <ng-template mat-tab-label style="color: aqua;"></ng-template>
+            <mat-tab label="Progression derniére commandes">
+
+
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="contact-title"></h2>
+                    </div>
+                    <div class="col-lg-12">
+
+                        <div class="row">
+                            <ng-container>
+                                <div class="container">
+
+                                    <div class="card-table">
+                                        <div class="cart-product">
+                                            <div class="text-center">
+                                                <h2>Commandes en cours</h2>
+
+
+                                            </div>
+                                            <table class="table table-responsive" *ngIf="order">
+                                                <thead>
+                                                    <tr class=" text-center">
+
+                                                        <th>Cree le</th>
+                                                        <th>Tel Koujina</th>
+                                                        <th>Adresse Koujina</th>
+                                                        <th>Nom Koujina</th>
+                                                        <th>Tel client</th>
+                                                        <th>Adresse Client</th>
+                                                        <th>Status</th>
+
+                                                     
+                                                        <th>Total</th>
+                                                        <th>Action</th>
+
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+
+
+                                                    <tr *ngFor="let koujina of koujinas">
+                                                        <td>{{ order.createdAt * 1000 | date: 'HH:mm:ss' }}</td>
+                                                        <td><a href="tel:{{ koujina?.tel }}"><i
+                                                                    class="fa fa-phone text-center"
+                                                                    aria-hidden="true"></i></a></td>
+                                                        <td><i id="koujinaAdress"
+                                                                (click)="openMapKoujina(livreur?.address?.lat , livreur?.address?.lon ,koujina?.address?.lat, koujina?.address?.lon)"
+                                                                class="fa fa-map-marker" aria-hidden="true"></i></td>
+                                                        <td> {{koujina.name}} </td>
+                                                        <td><a href="tel:{{ client?.tel }}"><i
+                                                                    class="fa fa-phone text-center"
+                                                                    aria-hidden="true"></i></a></td>
+                                                        <td><i id="koujinaAdress"
+                                                                (click)="openMapClient(koujina?.address?.lat, koujina?.address?.lon ,order?.deliveryAddress?.lat, order?.deliveryAddress?.lon)"
+                                                                class="fa fa-map-marker" aria-hidden="true"></i>
+
+                                                        <td><i (click)="getplat(order._id)" data-toggle="modal"
+                                                                data-target="#orderModal">{{ order.status }}</i></td>
+                                                       
+                                                        <td class="buttons">
+
+                                                            <!-- <button   class="btn btn-primary" (click)="action('recuperation',order._id)" value="recuperation" class="btn btn-primary">Recupération</button> -->
+                                                            <button class="btn btn-warning" value="delivered"
+                                                                (click)="action('delivered',order._id)">Délivré</button>
+                                                            <button class="btn btn-danger" value="refused"
+                                                                (click)="action('refused',order._id)">Refusé</button>
+
+                                                            <!-- <button *ngIf="modalite==='pickUp'" [attr.disabled]="lastOrder.order.isAnnuler ? true : null" class="btn btn-success" value="pickedClient" (click)="action('pickedClient',lastOrder.order.id)">Picked by client</button>
+                                                            <button *ngIf="modalite==='delivery'" [attr.disabled]="lastOrder.order.isAnnuler ? true : null"  class="btn btn-success" value="pickedLivreur" (click)="action('pickedLivreur',lastOrder.order.id)">Picked by livreur</button> -->
+                                                        </td>
+                                                    </tr>
+                                                    <tr
+                                                        style="text-transform: uppercase; text-decoration: solid; font-weight: bold;">
+                                                        <td colspan="3">Total Plat : {{ totalSum }} Dt</td>
+
+
+                                                        <td colspan="4">Livraison : {{prixDelivery}} Dt</td>
+
+
+                                                        <td colspan="6">Total : {{ totalSum + prixDelivery}} Dt</td>
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                        </div>
+                    </div>
+                </div>
+
+            </mat-tab>
+
+            <mat-tab label="Profile">
+
+                <div class="container">
+                    <div class="col-12">
+                        <h2 class="contact-title"></h2>
+                    </div>
+
+                    <div class="media-body">
+                        <!-- <img *ngIf="imageUrl" [src]="imageUrl" alt="Uploaded Photo" style="max-width: 150px;max-height: 150px;border-radius: 1px;"> -->
+                        <!-- <img  src="{{livreur.img}}" alt="Uploaded Photo" style="max-width: 150px;max-height: 150px;border-radius: 1px;"> -->
+
+
+                        <!-- <input type="file"  (change)="onFileSelected($event)" required> -->
+
+                    </div>
+
+
+                    <div class="col-lg-8 text-center" style="margin-top: 20px;">
+                        <form class="form-contact contact_form" name="livreurForm" #livreurForm="ngForm"
+                            (ngSubmit)="livreurEditFunc(livreur._id)" id="contactForm">
+                            <div class="row">
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="tel">Tel</label>
+                                        <input class="form-control valid" name="tel" id="tel" [(ngModel)]="livreur.tel"
+                                            type="number" onfocus="this.placeholder = ''" onblur="this.placeholder = ''"
+                                            placeholder="{{livreur.tel}}" required>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="pwd">Mot de passe</label>
+                                        <input class="form-control valid" name="pwd" id="email"
+                                            [(ngModel)]="livreur.pwd" type="text" onfocus="this.placeholder = ''"
+                                            onblur="this.placeholder = 'mot de passe '" placeholder="{{livreur.pwd}}"
+                                            required>
+                                    </div>
+                                </div>
+
+
+                            </div>
+
+                            <div class="form-group mt-3 ">
+                                <button type="submit" class="button button-contactForm boxed-btn">Mettre A jour</button>
+                            </div>
+                        </form>
+
+
+                    </div>
+
+                </div>
+
+            </mat-tab>
+
+            <mat-tab label="Historique">
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="contact-title"></h2>
+                    </div>
+                    <div class="col-lg-12">
+
+                        <div class="row">
+                            <ng-container>
+                                <div class="container">
+                                    <div class="card-table">
+                                        <div class="cart-product">
+
+                                            <table class="table table-responsive">
+                                                <thead>
+                                                    <tr>
+                                                        <th>No</th>
+                                                        <th>createdAt</th>
+                                                        <th>Status</th>
+                                                        <th>Reglement</th>
+
+                                                        <th>Id</th>
+                                                        <th>Prix Livraison</th>
+                                                        <th>A Verser</th>
+                                                        <th>ACtion</th>
+
+
+
+                                                    </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                    <tr *ngFor="let order of finishedOrders; let i = index">
+                                                        <td>{{ i + 1 }}</td>
+                                                        <td>{{ order.createdAt *1000 | date: 'yyyy-MM-dd HH:mm:ss' }}
+                                                        </td>
+                                                        <td>{{ order.status }}</td>
+                                                        <td>{{ order.reglement }}</td>
+                                                        <td>{{ order._id.slice(0, 5) }}</td>
+                                                        <td>{{ order.prixDelivery }}</td>
+                                                        <td>{{ order.total }}</td>
+                                                        <td class="buttons">
+
+                                                            <!-- <button   class="btn btn-primary" (click)="action('recuperation',order._id)" value="recuperation" class="btn btn-primary">Recupération</button> -->
+                                                            <button class="btn btn-warning" value="verser"(click)="verser(order._id)">Verser</button>
+                                      
+
+                                                            <!-- <button *ngIf="modalite==='pickUp'" [attr.disabled]="lastOrder.order.isAnnuler ? true : null" class="btn btn-success" value="pickedClient" (click)="action('pickedClient',lastOrder.order.id)">Picked by client</button>
+                                                            <button *ngIf="modalite==='delivery'" [attr.disabled]="lastOrder.order.isAnnuler ? true : null"  class="btn btn-success" value="pickedLivreur" (click)="action('pickedLivreur',lastOrder.order.id)">Picked by livreur</button> -->
+                                                        </td>
+
+                                                    <tr>
+                                                        <td colspan="4"></td>
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </ng-container>
+
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="caisse">
+
+                <div class="row">
+                    <div class="col-12">
+                        <h2 class="contact-title"></h2>
+                    </div>
+                    <div class="col-lg-12">
+                        <div class="row">
+                            <div class="container">
+                                <div class="card-table">
+                                    <div class="cart-product">
+                                        <table class="table table-responsive">
+                                            <thead>
+                                                <tr>
+                                                
+                                                    <th>Id Commande</th>
+                                                    <th>Date</th>
+                                                    <th>Status</th>
+                                                    <th>Reglement</th>
+                                                    <th>Mode de paiement</th>
+                                                    <th>Livraison</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <ng-container *ngFor="let groupedOrder of groupedOrders">
+                                                  
+                                                    <tr *ngFor="let order of groupedOrder.orders">
+                                                        <td>{{ order._id.slice(0,3) }}</td>
+                                                        <td>{{ order.createdAt * 1000 | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+                                                        <td>{{ order.status }}</td>
+                                                        <td>{{ order.reglement }}</td>
+                                                        <td>{{ order.modePaiement }}</td>
+                                                        <td>{{ order.prixDelivery }}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td colspan="4" style="text-transform: uppercase; text-decoration: solid; font-weight: bold;">
+                                                            {{ groupedOrder.date }} - Total Livraison : {{ groupedOrder.deliveryTotal }}
+                                                        </td>
+                                                    </tr>
+                                                </ng-container>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </mat-tab>
+          
+        </mat-tab-group>
+
+
+    </div>
+</section>
+
+
+<!-- order Modal -->
+
+
+<div class="modal fade" id="orderModal" tabindex="-1" role="dialog" aria-labelledby="orderModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle" style="text-transform: capitalize;"><span
+                        style="color:#F0542C;">Total</span> :</h5>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" *ngFor="let product of productList; let last = last">
+                <div class="product-info">
+                    <span style="color:#F0542C;">Plat</span> : {{product.name || product.name1er || product.name2em}}
+                </div>
+                <div class="product-info">
+                    <span style="color:#F0542C;">Quantité</span> : {{product.quantite}}
+                </div>
+                <div class="product-info">
+                    <span style="color:#F0542C;">Prix</span> : {{product.prixFinal}}
+
+                </div>
+                <div class="product-info">
+                    <span style="color:#F0542C;">Koujina</span> : {{product.koujina}}
+
+                </div>
+                <div *ngIf="!last" class="product-divider"></div>
+            </div>
+
+
+
+            <div class="modal-footer">
+                <button type="button" class="btn book_btn order d-xl-block" data-dismiss="modal">Close</button>
+                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>

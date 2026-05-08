@@ -1,27 +1,50 @@
-# ChfammaFtour
+# HomeMadeFood Delivery
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.4.
+Food discovery and ordering platform for finding ftour spots, restaurants, and local culinary experiences.
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Restaurant discovery
+- Ftour recommendations
+- Real-time ordering
+- Delivery tracking
+- Interactive maps
+- Authentication system
+- PDF invoice generation
+- Real-time notifications
 
-## Code scaffolding
+## Tech Stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Frontend:
+- Angular
+- Angular Material
+- Bootstrap
+- Socket.IO
 
-## Build
+Backend:
+- Node.js
+- Express
+- MongoDB
+- JWT Authentication
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Features:
+- Realtime communication
+- Geolocation
+- Email notifications
+- File uploads
+- PDF generation
 
-## Running unit tests
+## Screenshots
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+(Add screenshots here)
 
-## Running end-to-end tests
+## Architecture
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+(Add diagram)
 
-## Further help
+## Future Roadmap
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+- Mobile app
+- Restaurant dashboard
+- AI recommendations
+- Payment integration

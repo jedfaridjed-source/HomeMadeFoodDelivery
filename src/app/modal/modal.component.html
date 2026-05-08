@@ -1,0 +1,51 @@
+<div class="modal fade" bsModal #exampleModal="bs-modal" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Login</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+            <form class="form-contact contact_form" #loginForm="ngForm" id="contactForm">
+
+                <div class="row">
+                 
+
+                  <mat-form-field class="example-full-width form-group col-sm-6">
+                    <mat-label>Email</mat-label>
+                    <input type="email" matInput [errorStateMatcher]="matcher"
+                      placeholder="Ex. pat@example.com" name="email" #email="ngModel" [(ngModel)]="user.email" required>
+                    <!-- <mat-hint>Errors appear instantly!</mat-hint> -->
+                    <mat-error *ngIf="emailFormControl.hasError('email') && !emailFormControl.hasError('required')">
+                      Merci d'entere une adresse email valide
+                    </mat-error>
+                    <!-- <mat-error *ngIf="emailFormControl.hasError('required')">
+                      Email est  <strong>obligatoire</strong>
+                    </mat-error> -->
+                  </mat-form-field>
+        
+                  
+                    <mat-form-field class=" example-full-width form-group col-sm-6" appearance="fill">
+                      <mat-label>Votre mot de passe SVP</mat-label>
+                      <input matInput [type]="hide ? 'password' : 'text'" 
+                      name="password"  [(ngModel)]="user.pwd" #pwd="ngModel" required>
+                      <button mat-icon-button matSuffix (click)="hide = !hide" [attr.aria-label]="'Hide password'"
+                        [attr.aria-pressed]="hide">
+                        <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                      </button>
+                    </mat-form-field>
+                  
+                </div>
+    
+              </form>
+    
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+          <button type="button" (click)="login()" class="btn btn-primary">login</button>
+        </div>
+      </div>
+    </div>
+  </div>

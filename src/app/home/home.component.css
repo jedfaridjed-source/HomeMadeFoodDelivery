@@ -1,0 +1,50 @@
+.heart-icon {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .heart {
+    margin-right: 5px; /* Adjust the margin as needed */
+  }
+
+
+  #burger_area{
+    display:block;
+    justify-content: space-evenly;
+    
+    width: 100%;
+  }
+
+  .example-card {
+    max-width: 300px;
+  }
+  .card-actions {
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .menu-button {
+    margin-left: auto;
+  }
+  .example-header-image {
+    background-image: url('src/assets/img/logonoir.jpg');
+    background-size: cover;
+  }
+  .circular-image {
+    border-radius: 50%;
+    overflow: hidden; /* Ensures the image remains within the circular boundary */
+  }
+ 
+  
+  .image-container {
+    height: 200px; /* Set a fixed height for the image container */
+    overflow: hidden; /* Hide any overflow */
+  }
+  
+  .circular-image {
+    width: 100%; /* Ensure the image fills the container */
+    height: 100%; /* Ensure the image fills the container */
+    object-fit: cover; /* Maintain aspect ratio and fill the container */
+    border-radius: 50%; /* Make the image circular */
+  }

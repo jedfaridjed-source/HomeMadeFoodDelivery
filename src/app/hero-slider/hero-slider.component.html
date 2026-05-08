@@ -1,0 +1,87 @@
+
+
+<div class="container">
+    
+<div  *ngIf="deal.length" class="col-lg-12 text-center">
+    <div class="section_title mb-80">
+        <span>Menu</span>
+        <h3>el youm</h3>
+       
+    </div>
+   
+</div>
+
+<!-- <div class="slider_area"  style="margin-top: 80px;">
+    <div class="slider_active owl-carousel" #owlCarousel>
+        <div class="single_slider d-flex align-items-center overlay" [style.backgroundImage]="'url(' + plat.img[0].img + ')'"  *ngFor="let plat of deal">
+            <div class="container">
+                <div class="row align-items-center justify-content-center">
+                    <div class="col-xl-9 col-md-9 col-md-12">
+                        <div class="slider_text text-center">
+                            <div class="deal_text">
+                                <h3>{{plat.name1er}} + {{plat.name2eme}}</h3>
+                                <h4>{{plat.maxQt}} plats mezzelou</h4>
+                            </div>
+                            <h3> {{plat.prix}} Dt </h3>
+                            <h4>Ftour El Youm</h4>
+
+                            <div *ngIf="plat.maxQt!=0" class="book_btn btnCommanderSlider d-xl-block"
+                                style="margin-top: 20px;">
+                                <a type="submit" (click)="order(plat)">Kmandi</a>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+</div> -->
+
+
+     
+</div>
+
+
+
+
+
+<div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
+    <ol class="carousel-indicators">
+      <li *ngFor="let plat of deal; let i = index" [attr.data-target]="'#carouselExampleIndicators'" [attr.data-slide-to]="i"
+        [class.active]="i === 0"></li>
+    </ol>
+    
+    <div class="carousel-inner">
+      <div class="carousel-item" *ngFor="let plat of deal; let i = index" [class.active]="i === 0">
+        
+                <div  class="carousel-caption d-md-block text">
+                  <h3>{{plat.name1er}} + {{plat.name2eme}}</h3>
+                  <h4>{{plat.maxQt}} plats mezzelou</h4>
+               
+                <h3>{{plat.prix}} Dt </h3>
+                <!-- <h4>Ftour El Youm</h4> -->
+                <div *ngIf="plat.maxQt != 0" class="book_btn btnCommanderSlider d-xl-block" style="margin-top: 20px;">
+                  <a type="submit" (click)="order(plat)">Kmandi</a>
+                </div>
+            </div>
+        <img class="d-block w-100 overlay" style=" max-height: 600px;" [src]="plat.img[0].img" [alt]="'Slide ' + (i + 1)">
+      </div>
+    </div>
+    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="sr-only">Previous</span>
+    </a>
+    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="sr-only">Next</span>
+    </a>
+  </div>
+  
+  

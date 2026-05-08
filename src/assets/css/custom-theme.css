@@ -1,0 +1,24 @@
+/* custom-theme.css */
+
+/* Import Angular Material theming styles */
+@import '~@angular/material/theming';
+
+/* Define your custom primary color (orange) */
+:root {
+  --custom-primary: #FF7417;
+}
+
+/* Define your custom accent color (white) */
+:root {
+  --custom-accent: #FFFFFF;
+}
+
+/* Use the warn palette for errors */
+:root {
+  --custom-warn: #FF0000; /* Adjust this to your preferred error color */
+}
+
+/* Create a custom theme using your colors */
+:root {
+  --custom-theme: mat-light-theme(var(--custom-primary), var(--custom-accent), var(--custom-warn));
+}

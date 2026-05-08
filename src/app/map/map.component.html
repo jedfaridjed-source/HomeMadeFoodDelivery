@@ -1,0 +1,32 @@
+
+
+
+   
+
+    <div class="container">
+        <div class="col-lg-12 text-center">
+            <div class="section_title mb-80">
+                <span>Votre Position</span>
+                <h3> {{adresse.display_name}}</h3>
+               
+            </div>
+           
+        </div>
+        <div class="map">
+            <div class="container" style="height: 400px; width: 100%;">
+                <div #myMap id="map" ></div>
+            </div>
+         <!-- *ngIf="showButton" -->
+            <div class="form-group mt-3" >
+                <button type="submit" (click) = "changerPosition()" class="button button-contactForm boxed-btn">changer de position</button>
+
+              </div>
+        </div>
+    </div>
+
+
+
+
+
+
+  

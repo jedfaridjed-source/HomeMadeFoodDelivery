@@ -1,0 +1,506 @@
+<section class="best_burgers_area">
+    <div class="container">
+
+        <div class="row">
+            <div class="col-lg-12 col-md-6">
+                <div class="section_title text-center mb-80">
+                    <span>Admin</span>
+                    <h3>Admin</h3>
+                </div>
+            </div>
+        </div>
+      
+
+        <mat-tab-group id="menu" animationDuration="0ms" backgroundColor="warn" color="#FF7417">
+
+            <mat-tab label="Livreur">
+                <app-livreur-list></app-livreur-list>
+            </mat-tab>
+
+            <mat-tab label="Koujina">
+kammel el koujina
+            </mat-tab>
+            <mat-tab id="ftour">
+                <ng-template mat-tab-label style="color: aqua;"> Commandes En cours</ng-template>
+
+                <table class="table table-responsive">
+                    <thead>
+                        <tr class=" text-center">
+                            <th>No</th>
+                            <th>Date</th>
+                            <!-- <th>Client</th>
+                            <th>Koujina</th> -->
+                            <th>Commande</th>
+                            <th>Livreur</th>
+                            <th>Status</th>
+                            <!-- <th>Adresse</th> -->
+                            <th>Reglement</th>
+                            <th>Mode de Paiement</th>
+                            <th>Bay koujina</th>
+                            <th>Bayna</th>
+                            <th>Livraison</th>
+                            <th>Total</th>
+                            <!-- <th>Action</th> -->
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- Assuming productsList is an array of orders and each order has a productList -->
+                        <tr *ngFor="let orderEnCour of orderEnCours; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{orderEnCour.createdAt *1000 | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+
+                            <td><i data-toggle="modal" data-target="#orderModal" (click)="getOrder(orderEnCour._id)"
+                                    style="cursor: pointer;">{{
+                                    orderEnCour._id.slice(0, 5) }}</i></td>
+
+                            <td><i data-toggle="modal" data-target="#livreurModal"
+                                    (click)="getLivreur(orderEnCour.livreur)" style="cursor: pointer;">{{
+                                    orderEnCour.livreur.slice(0, 5) }}</i></td>
+
+
+                            <td>{{orderEnCour.status }}</td>
+                            <td>{{orderEnCour.reglement }}</td>
+                            <td>{{orderEnCour.modePaiement }}</td>
+                            <td>{{orderEnCour.bayKoujina }}</td>
+                            <td>{{orderEnCour.bayna.toFixed(3)}}</td>
+
+                            <td>{{orderEnCour.prixDelivery }}</td>
+                            <td>{{orderEnCour.prixDelivery + orderEnCour.total }}</td>
+
+
+
+                            <td class="buttons">
+
+                                <!-- <button  (click)="action('traitement',demandeKoujina._id)" value="traitement" class="btn btn-danger">Treat</button>
+                                <button  (click)="action('accepted',demandeKoujina._id)" value="accepted" class="btn btn-primary">Accepter</button>
+                        -->
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+
+            </mat-tab>
+            <mat-tab label="Delivered order">
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="section_title text-center mb-80">
+                                <span></span>
+                                <!-- <h3>Commandez</h3> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-responsive">
+                    <thead>
+                        <tr class=" text-center">
+                            <th>No</th>
+                            <th>Cmd Id</th>
+                            <th>Date</th>
+                            <th>Livreur</th>
+                            <th>Mode de Paiement</th>
+                            <th>Reglement</th>
+                            <th>Prix livraison</th>
+                            <th>Bay koujina</th>
+                            <th>Bayna</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let order of pickedOrders ; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td data-toggle="modal" data-target="#orderModal" (click)="getOrder(order._id)">{{
+                                order._id.slice(0, 3)}}</td>
+                            <td>{{order.createdAt *1000 | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+                            <td data-toggle="modal" data-target="#livreurModal" (click)="getLivreur(order.livreur)">
+                                {{order.livreur.slice(0,3)}}</td>
+
+
+                            <td>{{order.modePaiement }}</td>
+                            <td>{{order.reglement}}</td>
+                            <td>{{order.prixDelivery}}</td>
+                            <td>{{order.bayKoujina}}</td>
+                            <td>{{order.bayna}}</td>
+                            <td>{{order.total + order.prixDelivery}}</td>
+                            <!-- <td class="buttons">
+
+                                <button (click)="actionCaisse('payer',order.id)" value="payer"
+                                    class="btn btn-danger">Payer</button>
+
+                            </td> -->
+
+                        </tr>
+
+                    </tbody>
+                </table>
+
+
+
+            </mat-tab>
+
+            <mat-tab id="koujinaDemande" label="Cuisine en cours">
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="section_title text-center mb-80">
+                                <span>Demande en cours</span>
+                                <!-- <h3>Commandez</h3> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-responsive">
+                    <thead>
+                        <tr class=" text-center">
+                            <th>No</th>
+                            <th>Date</th>
+                            <th>Brand</th>
+                            <th>Tel Client</th>
+                            <th>Status</th>
+                            <th>Adresse</th>
+                            <th>Specialité</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- Assuming productsList is an array of orders and each order has a productList -->
+                        <tr *ngFor="let demandeKoujina of demandeKoujinas; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{demandeKoujina.createdAt *1000 | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+                            <td>{{demandeKoujina.name }}</td>
+                            <td>{{demandeKoujina.tel }}</td>
+                            <td>{{demandeKoujina.status }}</td>
+                            <td>{{demandeKoujina.address.display_name }}</td>
+                            <td>{{demandeKoujina.description}}</td>
+
+
+                            <td class="buttons">
+
+                                <button (click)="action('traitement',demandeKoujina._id)" value="traitement"
+                                    class="btn btn-danger">Treat</button>
+                                <button (click)="action('accepted',demandeKoujina._id)" value="accepted"
+                                    class="btn btn-primary">Accepter</button>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </mat-tab>
+
+            <mat-tab id="livreurDemande" label="Demande Livreur">
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="section_title text-center mb-80">
+                                <span>Demande en cours</span>
+                                <!-- <h3>Commandez</h3> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-responsive">
+                    <thead>
+                        <tr class=" text-center">
+                            <th>No</th>
+                            <th>Date</th>
+                            <th>Nom</th>
+                            <th>Prenom</th>
+                            <th>Tel</th>
+                            <th>Status</th>
+                            <th>Adresse</th>
+                            <th>Vehicule</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let sendingLivreur of sendingLivreurs; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{sendingLivreur.createdAt *1000 | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+                            <td>{{sendingLivreur.name }}</td>
+                            <td>{{sendingLivreur.lastName }}</td>
+                            <td>{{sendingLivreur.tel }}</td>
+                            <td>{{sendingLivreur.status }}</td>
+                            <td>{{sendingLivreur.address.display_name }}</td>
+                            <td>{{sendingLivreur.vehicule }}</td>
+
+
+
+                            <td class="buttons">
+
+                                <button (click)="actionLivreur('banni',sendingLivreur._id)" value="banni"
+                                    class="btn btn-danger">Bannir</button>
+                                <button (click)="actionLivreur('accepted',sendingLivreur._id)" value="accepted"
+                                    class="btn btn-primary">Accepter</button>
+
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </mat-tab>
+
+
+
+            <mat-tab label="Caisse">
+
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="section_title text-center mb-80">
+                                <span>La caisse</span>
+                                <!-- <h3>Commandez</h3> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-responsive">
+                    <thead>
+                        <tr class=" text-center">
+                            <th>No</th>
+                            <th>Cmd Id</th>
+                            <th>Date</th>
+                            <th>Livreur</th>
+                            <th>Mode de Paiement</th>
+                            <th>Reglement</th>
+                            <th>Prix livraison</th>
+                            <th>Bay koujina</th>
+                            <th>Bayna</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr *ngFor="let order of finishedOrders ; let i = index">
+                            <td>{{ i + 1 }}</td>
+                            <td data-toggle="modal" data-target="#orderModal" (click)="getOrder(order._id)">{{
+                                order._id.slice(0, 3)}}</td>
+                            <td>{{order.createdAt *1000 | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+                            <td data-toggle="modal" data-target="#livreurModal" (click)="getLivreur(order.livreur)">
+                                {{order.livreur.slice(0,3)}}</td>
+
+
+                            <td>{{order.modePaiement }}</td>
+                            <td>{{order.reglement}}</td>
+                            <td>{{order.prixDelivery}}</td>
+                            <td>{{order.bayKoujina}}</td>
+                            <td>{{order.bayna.toFixed(3)}}</td>
+                            <td>{{order.total + order.prixDelivery}}</td>
+                            <td class="buttons">
+
+                                <button (click)="actionCaisse('payer',order._id)" value="payer"
+                                    class="btn btn-danger">Payer</button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+                </table>
+
+
+
+            </mat-tab>
+
+            <mat-tab label="Factures">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-12" style="margin-top: 20px;">
+                            <div class="section_title text-center mb-80">
+                                <span>Factures</span>
+                                <!-- <h3>Commandez</h3> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <table class="table table-responsive">
+                    <thead>
+                        <tr class=" text-center">
+                            <th>No</th>
+                            <th>Id</th>
+                            <th>Date facture</th>
+                            <th>DateOrder</th>
+                            <th>livreur</th>
+                            <th>KoujinaPart</th>
+                            <th>OurPart</th>
+                            <th>Total</th>
+
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+
+                        <tr *ngFor="let facture of factures ">
+                            <td>{{facture.numFacture}}</td>
+                            <td>{{facture._id.slice(0,5) }}</td>
+                            <td>{{facture.createdAt *1000 | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+                            <td>{{facture.dateOrder *1000 | date: 'yyyy-MM-dd HH:mm:ss' }}</td>
+                            <td>{{facture.livreurId.slice(0, 3)}}</td>
+                            <td>{{facture.koujinaPart}}</td>
+                            <td>{{facture.ourPart.toFixed(3)}}</td>
+                            <td>{{facture.livreurPart}}</td>
+                            <td>{{facture.total}}</td>
+
+
+
+                            <td class="buttons">
+
+                                <button (click)="viewInvoice(facture)" class="btn btn-primary">voir</button>
+                                <button (click)="downloadInvoice(facture)" class="btn btn-danger">telecharger</button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+                </table>
+            </mat-tab>
+
+        </mat-tab-group>
+
+
+    </div>
+</section>
+<!-- client modal  -->
+<div class="modal fade" id="clientModal" tabindex="-1" role="dialog" aria-labelledby="clientModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle"> {{client.name}} </h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class=" modal-body">
+                <div><span style="color:#F0542C;">Tel</span> : {{client.tel}}</div>
+                <br>
+                <div><span style="color:#F0542C;">Email</span> : {{client.email}}</div>
+                <br>
+                <div> <span style="color:#F0542C;">Reception</span> : {{client.reception}}</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn book_btn order d-xl-block" data-dismiss="modal">Close</button>
+                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- koujina modal  -->
+
+<div class="modal fade" id="koujinaModal" tabindex="-1" role="dialog" aria-labelledby="koujinaModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle" style="text-transform: capitalize;"> <span
+                        style="color:#F0542C;">Brand</span> : {{koujina.name}} </h5>
+                <img src="{{koujina.img}}" alt="" style="max-width: 50px;max-height: 50px;">
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class=" modal-body">
+                <div><span style="color:#F0542C;">Tel</span> : {{koujina.tel}}</div>
+                <br>
+                <div><span style="color:#F0542C;">Email</span> : {{koujina.email}}</div>
+                <br>
+                <div> <span style="color:#F0542C;">Adresse</span> : {{koujina.address?.display_name}}</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn book_btn order d-xl-block" data-dismiss="modal">Close</button>
+                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- livreur modal  -->
+
+<div class="modal fade" id="livreurModal" tabindex="-1" role="dialog" aria-labelledby="livreurModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle" style="text-transform: capitalize;"> <span
+                        style="color:#F0542C;">Nom</span> : {{livreur.name}} </h5>
+
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class=" modal-body">
+                <div><span style="color:#F0542C;">Tel</span> : {{livreur.tel}}</div>
+                <br>
+                <div><span style="color:#F0542C;">Email</span> : {{livreur.email}}</div>
+                <br>
+                <div> <span style="color:#F0542C;">Status</span> : {{livreur.status}}</div>
+                <div> <span style="color:#F0542C;">Adresse</span> : {{livreur.address?.display_name}}</div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn book_btn order d-xl-block" data-dismiss="modal">Close</button>
+                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- order Modal -->
+
+
+<div class="modal fade" id="orderModal" tabindex="-1" role="dialog" aria-labelledby="orderModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle" style="text-transform: capitalize;"><span
+                        style="color:#F0542C;">Total</span> :{{somme}}</h5>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body" *ngFor="let product of products; let last = last">
+                <div class="product-info">
+                    <span style="color:#F0542C;">Plat</span> : {{product.name || product.name1er || product.name2em}}
+                </div>
+                <div class="product-info">
+                    <span style="color:#F0542C;">Quantité</span> : {{product.quantite}}
+                </div>
+                <div class="product-info">
+                    <span style="color:#F0542C;">Prix</span> : {{product.prixFinal}}
+                </div>
+                <div *ngIf="!last" class="product-divider"></div>
+            </div>
+
+
+
+            <div class="modal-footer">
+                <button type="button" class="btn book_btn order d-xl-block" data-dismiss="modal">Close</button>
+                <!-- <button type="button" class="btn btn-primary">Save changes</button> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- facture modal -->
+
+<div>
+    <ng2-pdf-viewer [src]="pdfSrc" [renderText]="true" style="display: block;"></ng2-pdf-viewer>
+</div>

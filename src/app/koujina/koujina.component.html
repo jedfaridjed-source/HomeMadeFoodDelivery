@@ -1,0 +1,42 @@
+<section class="contact-section" id="contact">
+    <div class="container">
+
+        <div class="container">
+            <div class="col-lg-12 text-center">
+                <div class="section_title mb-80">
+                    <span>Koujinetna</span>
+                    <h3>Nos Cuisines</h3>
+                   
+                </div>
+               
+            </div>
+           
+            <div class="container" >
+                <div class="best_burgers_area">
+                    
+                        
+                    <div class="col-xl-6 col-md-6 col-lg-6"  *ngFor="let koujina of koujinas">
+                        <div class="single_delicious d-flex align-items-center" >
+                            <div class="thumb">
+                                <img src="{{koujina.img[0]}}" alt="" style="width: 300px;height: 300px;">
+                            </div>
+                           
+                            <div class="info">
+                              
+                                <h3 style="text-transform: capitalize ;"> {{koujina.name}}</h3>
+                              
+                                <p> {{koujina.address.display_name}} </p>
+                                
+                                <div class="book_btn order d-xl-block" style="margin-top: 20px;">
+                                    <a (click)="goToPlatsKitchen(koujina._id)" >Voir Plats</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                     
+                </div>
+                    
+            </div> 
+        </div>
+    </div>
+</section>

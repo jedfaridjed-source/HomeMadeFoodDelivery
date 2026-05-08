@@ -1,0 +1,30 @@
+// _custom-theme.scss
+
+/* Import Angular Material theming styles */
+@import '~@angular/material/theming';
+
+/* Define your custom primary color (orange) */
+$custom-primary: #FF7417;
+
+/* Define your custom accent color (white) */
+$custom-accent: #FFFFFF;
+
+/* Use the warn palette for errors */
+$custom-warn: #FF0000; /* Adjust this to your preferred error color */
+
+/* Create a custom theme using your colors */
+$custom-theme: mat-light-theme($custom-primary, $custom-accent, $custom-warn);
+
+/* Include the Angular Material theming styles */
+@include angular-material-theme($custom-theme);
+
+/* Define custom label text color */
+.custom-label-color {
+  color: $custom-primary;
+}
+// _custom-theme.scss
+
+/* Define custom label text color using ::ng-deep */
+::ng-deep .mat-tab-label {
+  color: $custom-primary;
+}
